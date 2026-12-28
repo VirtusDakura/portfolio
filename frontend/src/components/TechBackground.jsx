@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 
 /**
  * TechBackground Component
@@ -40,10 +39,6 @@ const TechBackground = ({ children }) => {
             </div>
         </>
     );
-};
-
-TechBackground.propTypes = {
-    children: PropTypes.node.isRequired
 };
 
 export default TechBackground;

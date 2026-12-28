@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaCode, FaMobile, FaServer, FaDatabase, FaCloud, FaRocket, FaCheck } from 'react-icons/fa';
-import { getIcon, getIconColor } from '../utils/iconMap';
+import { getIcon, getIconColor, normalizeTechItems } from '../utils/iconMap';
 
 const mainIconMap = {
     'code': FaCode,
@@ -17,17 +17,10 @@ const getMainIcon = (iconName) => {
 };
 
 const ServiceCard = ({ service }) => {
-    // Normalize technologies array (handles both simple strings and objects)
-    const techItems = service.technologies?.map(tech => {
-        if (typeof tech === 'string') {
-            const normalizedIcon = tech.toLowerCase().replace(/[\s\.\(\)\+\-\#]/g, '');
-            return { name: tech, icon: normalizedIcon };
-        }
-        return tech;
-    }) || [];
+    const techItems = normalizeTechItems(service.technologies);
 
     return (
-        <div className="group/card relative bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/80 rounded-2xl p-5 sm:p-7 hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden cursor-pointer shadow-lg hover:shadow-[0_0_30px_rgba(99,102,241,0.15)]">
+        <div className="group/card relative bg-zinc-900/50 backdrop-blur-sm border border-zinc-800/80 rounded-2xl p-5 sm:p-7 hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden shadow-lg hover:shadow-[0_0_30px_rgba(99,102,241,0.15)]">
             {/* Top accent gradient bar */}
             <div className='absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300'></div>
 

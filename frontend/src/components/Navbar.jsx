@@ -1,53 +1,61 @@
 import React, { useState, useEffect } from 'react';
 
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Capabilities' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' }
+];
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
-  const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Capabilities' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'contact', label: 'Contact' }
-  ];
-
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
+      // Highlight the last section when scrolled near the bottom of the page
+      const isAtBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (isAtBottom) {
+        setActiveSection(NAV_ITEMS[NAV_ITEMS.length - 1].id);
+        return;
+      }
+
       // ScrollSpy section detection
       const scrollPosition = window.scrollY + 180;
-      const sectionIds = navItems.map(item => item.id);
-
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sectionIds[i]);
-        if (section) {
-          const top = section.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(sectionIds[i]);
-            break;
-          }
+      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+        const section = document.getElementById(NAV_ITEMS[i].id);
+        if (section && scrollPosition >= section.offsetTop) {
+          setActiveSection(NAV_ITEMS[i].id);
+          break;
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Toggle body scroll when mobile menu is open/closed
+  // Lock vertical scroll only while mobile menu is open (without overriding overflow-x: hidden)
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    
+    if (!isMobileMenuOpen) return;
+
+    document.body.style.overflowY = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflowY = '';
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isMobileMenuOpen]);
 
@@ -81,7 +89,7 @@ const Navbar = () => {
 
             {/* Desktop Navigation */}
             <div className='hidden lg:flex space-x-6 xl:space-x-8'>
-              {navItems.map((item) => {
+              {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
                   <button
@@ -113,9 +121,11 @@ const Navbar = () => {
         {/* Mobile Menu Button */}
         <div className='lg:hidden absolute top-1/2 -translate-y-1/2 right-4 sm:right-6 md:right-8 z-50'>
           <button
-            className='text-white focus:outline-none p-2 relative z-50'
+            className='text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-lg p-2 relative z-50'
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle mobile navigation menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-nav-menu"
           >
             <div className='relative w-6 h-6 flex flex-col justify-center items-center'>
               <span className={`absolute w-6 h-0.5 bg-white transition-all duration-300 ease-out ${
@@ -134,6 +144,7 @@ const Navbar = () => {
 
       {/* Mobile Menu Overlay */}
       <div 
+        id="mobile-nav-menu"
         className={`lg:hidden fixed inset-0 w-screen h-screen transition-all duration-300 ease-out z-40 ${
           isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         }`}
@@ -150,7 +161,7 @@ const Navbar = () => {
           onClick={(e) => e.stopPropagation()}
         >
           <div className='space-y-3.5 text-center w-full max-w-xs'>
-            {navItems.map((item) => {
+            {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <div key={item.id}>

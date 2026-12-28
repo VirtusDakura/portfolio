@@ -111,6 +111,18 @@ export function getIconColor(iconName) {
     return colorMap[iconName?.toLowerCase()] || 'text-indigo-400';
 }
 
+// Normalize technologies array (handles both simple strings and Sanity objects)
+export function normalizeTechItems(technologies) {
+    if (!Array.isArray(technologies)) return [];
+    return technologies.map((tech) => {
+        if (typeof tech === 'string') {
+            const normalizedIcon = tech.toLowerCase().replace(/[\s.()+#-]/g, '');
+            return { name: tech, icon: normalizedIcon };
+        }
+        return tech;
+    });
+}
+
 // Sublabel descriptors for technologies
 export const techSublabels = {
     'react': 'UI Library',

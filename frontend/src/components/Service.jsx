@@ -91,7 +91,7 @@ const Service = () => {
 
     if (loading) {
         return (
-            <section id='skills' className='text-white py-16 sm:py-24 border-t border-zinc-800/60'>
+            <section id='skills' className='scroll-mt-20 text-white py-16 sm:py-24 border-t border-zinc-800/60'>
                 <div className='container mx-auto px-4 text-center'>
                     <div className='animate-pulse max-w-4xl mx-auto'>
                         <div className='h-8 bg-zinc-800 rounded w-48 mb-4'></div>
@@ -103,7 +103,7 @@ const Service = () => {
     }
 
     return (
-        <section id='skills' className='text-white py-10 sm:py-16 border-t border-zinc-800/60'>
+        <section id='skills' className='scroll-mt-20 text-white py-10 sm:py-16 border-t border-zinc-800/60'>
             <div className='container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-28'>
                 {/* Section Header */}
                 <ScrollAnimation direction="up">

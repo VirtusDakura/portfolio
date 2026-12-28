@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import PropTypes from 'prop-types';
 
 /**
  * ScrollAnimation Component
@@ -29,33 +28,34 @@ const ScrollAnimation = ({
     const elementRef = useRef(null);
 
     useEffect(() => {
-        // Create intersection observer to detect when element enters viewport
+        let timerId;
+        const currentElement = elementRef.current;
+
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    // Apply delay before triggering animation
-                    setTimeout(() => {
+                    timerId = setTimeout(() => {
                         setIsVisible(true);
                     }, delay);
+                    observer.unobserve(entry.target);
                 }
             },
-            { 
-                threshold, // Percentage of element that must be visible
-                rootMargin: '50px' // Trigger animation slightly before element is fully visible
+            {
+                threshold,
+                rootMargin: '50px'
             }
         );
 
-        // Store current element reference for cleanup
-        const currentElement = elementRef.current;
         if (currentElement) {
             observer.observe(currentElement);
         }
 
-        // Cleanup observer on unmount
         return () => {
+            if (timerId) clearTimeout(timerId);
             if (currentElement) {
                 observer.unobserve(currentElement);
             }
+            observer.disconnect();
         };
     }, [delay, threshold]);
 
@@ -86,7 +86,7 @@ const ScrollAnimation = ({
         <div
             ref={elementRef}
             className={`
-                transition-all ease-out opacity-0
+                transition-all ease-out
                 ${isVisible 
                     ? `opacity-100 ${getFinalTransform()}` 
                     : `opacity-0 ${getInitialTransform()}`
@@ -95,28 +95,12 @@ const ScrollAnimation = ({
             `}
             style={{
                 transitionDuration: `${duration}s`,
-                willChange: 'transform, opacity' // Optimize for animations
+                willChange: isVisible ? 'auto' : 'transform, opacity'
             }}
         >
             {children}
         </div>
     );
-};
-
-// PropTypes for type checking and documentation
-ScrollAnimation.propTypes = {
-    /** Content to be animated */
-    children: PropTypes.node.isRequired,
-    /** Direction of animation */
-    direction: PropTypes.oneOf(['left', 'right', 'up', 'down', 'fade']),
-    /** Delay before animation starts (in milliseconds) */
-    delay: PropTypes.number,
-    /** Animation duration (in seconds) */
-    duration: PropTypes.number,
-    /** Intersection observer threshold (0-1) */
-    threshold: PropTypes.number,
-    /** Additional CSS classes */
-    className: PropTypes.string
 };
 
 export default ScrollAnimation;
