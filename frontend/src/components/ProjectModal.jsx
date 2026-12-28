@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { FaTimes, FaGithub, FaExternalLinkAlt, FaCode, FaCheckCircle, FaUserTie, FaCalendarAlt } from 'react-icons/fa';
 import { getIcon, getIconColor, normalizeTechItems } from '../utils/iconMap';
 import { urlFor } from '../utils/sanity';
@@ -26,7 +27,7 @@ const ProjectModal = ({ project, onClose }) => {
         };
     }, [project, onClose]);
 
-    if (!project) return null;
+    if (!project || typeof document === 'undefined') return null;
 
     let imageUrl = project.imageUrl || null;
     if (project.image) {
@@ -40,42 +41,78 @@ const ProjectModal = ({ project, onClose }) => {
     const techItems = normalizeTechItems(project.technologies);
     const hasCaseStudy = Boolean(project.problem || project.solution || project.impact?.length);
 
-    return (
+    return createPortal(
         <div
-            className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
             onClick={onClose}
         >
             <div
-                className="relative w-full max-w-3xl max-h-[90vh] bg-[#0c0c10] border border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+                className="relative w-full max-w-4xl max-h-[90dvh] bg-[#0c0c10] border border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Top gradient bar */}
                 <div className="h-[2px] w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 shrink-0" />
 
-                {/* Close button */}
-                <button
-                    ref={closeButtonRef}
-                    type="button"
-                    onClick={onClose}
-                    aria-label="Close project details"
-                    className="absolute top-4 right-4 z-20 w-9 h-9 rounded-xl bg-zinc-950/90 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
-                >
-                    <FaTimes size={15} />
-                </button>
+                {/* Sticky Top Header Bar */}
+                <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-zinc-800/80 bg-zinc-950/95 shrink-0">
+                    <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                            {project.featured && (
+                                <span className="inline-flex items-center bg-indigo-500/15 border border-indigo-500/40 text-indigo-300 px-2 py-0.5 rounded-full text-[11px] font-semibold">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5" />
+                                    Featured
+                                </span>
+                            )}
+                            {project.category && (
+                                <span className="bg-zinc-900 text-zinc-300 border border-zinc-800 px-2 py-0.5 rounded-md text-[11px] font-mono">
+                                    {project.category}
+                                </span>
+                            )}
+                            {project.role && (
+                                <span className="hidden sm:inline-flex items-center gap-1.5 bg-zinc-900 text-zinc-300 border border-zinc-800 px-2 py-0.5 rounded-md text-[11px]">
+                                    <FaUserTie className="text-indigo-400" size={10} aria-hidden="true" />
+                                    {project.role}
+                                </span>
+                            )}
+                            {project.timeline && (
+                                <span className="hidden sm:inline-flex items-center gap-1.5 bg-zinc-900 text-zinc-300 border border-zinc-800 px-2 py-0.5 rounded-md text-[11px]">
+                                    <FaCalendarAlt className="text-indigo-400" size={10} aria-hidden="true" />
+                                    {project.timeline}
+                                </span>
+                            )}
+                        </div>
+                        <h3
+                            id="project-modal-title"
+                            className="text-lg sm:text-2xl font-extrabold text-white tracking-tight truncate"
+                        >
+                            {project.name}
+                        </h3>
+                    </div>
+
+                    <button
+                        ref={closeButtonRef}
+                        type="button"
+                        onClick={onClose}
+                        aria-label="Close project details"
+                        className="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                    >
+                        <FaTimes size={15} />
+                    </button>
+                </div>
 
                 {/* Scrollable Body */}
                 <div className="overflow-y-auto flex-1">
-                    {/* Hero preview */}
-                    <div className="relative aspect-video bg-zinc-950 border-b border-zinc-800/80 flex items-center justify-center overflow-hidden">
+                    {/* Compact Preview Banner */}
+                    <div className="relative h-48 sm:h-64 md:h-72 bg-zinc-950 border-b border-zinc-800/80 flex items-center justify-center overflow-hidden">
                         {imageUrl ? (
                             <img
                                 src={imageUrl}
                                 alt={project.name}
                                 decoding="async"
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-cover object-top"
                             />
                         ) : (
                             <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-zinc-900 via-zinc-950 to-indigo-950/30 text-center">
@@ -87,25 +124,14 @@ const ProjectModal = ({ project, onClose }) => {
                                 </span>
                             </div>
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c10] via-transparent to-transparent opacity-80 pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c10] via-transparent to-transparent opacity-60 pointer-events-none" />
                     </div>
 
                     {/* Content */}
-                    <div className="p-6 sm:p-8 space-y-6">
-                        {/* Badges & Metadata */}
-                        <div>
-                            <div className="flex flex-wrap items-center gap-2 mb-3">
-                                {project.featured && (
-                                    <span className="inline-flex items-center bg-indigo-500/15 border border-indigo-500/40 text-indigo-300 px-2.5 py-1 rounded-full text-[11px] font-semibold">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5" />
-                                        Featured
-                                    </span>
-                                )}
-                                {project.category && (
-                                    <span className="bg-zinc-900 text-zinc-300 border border-zinc-800 px-2.5 py-1 rounded-md text-[11px] font-mono">
-                                        {project.category}
-                                    </span>
-                                )}
+                    <div className="p-5 sm:p-7 space-y-6">
+                        {/* Mobile-only Role & Timeline */}
+                        {(project.role || project.timeline) && (
+                            <div className="flex sm:hidden flex-wrap items-center gap-2">
                                 {project.role && (
                                     <span className="inline-flex items-center gap-1.5 bg-zinc-900 text-zinc-300 border border-zinc-800 px-2.5 py-1 rounded-md text-[11px]">
                                         <FaUserTie className="text-indigo-400" size={10} aria-hidden="true" />
@@ -119,14 +145,13 @@ const ProjectModal = ({ project, onClose }) => {
                                     </span>
                                 )}
                             </div>
+                        )}
 
-                            <h3
-                                id="project-modal-title"
-                                className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3"
-                            >
-                                {project.name}
-                            </h3>
-
+                        {/* Overview */}
+                        <div>
+                            <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
+                                Overview
+                            </h4>
                             <p className="text-zinc-300 text-sm sm:text-base leading-relaxed whitespace-pre-line">
                                 {project.longDescription || project.description}
                             </p>
@@ -204,16 +229,16 @@ const ProjectModal = ({ project, onClose }) => {
 
                 {/* Sticky Footer Actions */}
                 {(project.demo || project.github) && (
-                    <div className="p-4 sm:px-8 sm:py-5 border-t border-zinc-800/80 bg-zinc-950/90 flex flex-wrap items-center justify-end gap-3 shrink-0">
+                    <div className="p-4 sm:px-7 sm:py-4 border-t border-zinc-800/80 bg-zinc-950/95 flex items-center justify-end gap-3 shrink-0">
                         {project.github && (
                             <a
                                 href={project.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 text-zinc-200 hover:text-white py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium transition-all"
+                                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 text-zinc-200 hover:text-white py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium transition-all"
                             >
                                 <FaGithub size={15} />
-                                <span>View Source Code</span>
+                                <span>Source Code</span>
                             </a>
                         )}
                         {project.demo && (
@@ -221,16 +246,17 @@ const ProjectModal = ({ project, onClose }) => {
                                 href={project.demo}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 px-5 rounded-xl text-xs sm:text-sm font-medium transition-all shadow-[0_0_15px_rgba(99,102,241,0.35)]"
+                                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 px-5 rounded-xl text-xs sm:text-sm font-medium transition-all shadow-[0_0_15px_rgba(99,102,241,0.35)]"
                             >
                                 <FaExternalLinkAlt size={12} />
-                                <span>Open Live Demo</span>
+                                <span>Live Demo</span>
                             </a>
                         )}
                     </div>
                 )}
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 
