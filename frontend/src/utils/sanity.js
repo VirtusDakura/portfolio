@@ -3,8 +3,8 @@ import imageUrlBuilder from '@sanity/image-url';
 
 // Sanity client configuration
 export const client = createClient({
-  projectId: '6ajwuesb',
-  dataset: 'production',
+  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || '6ajwuesb',
+  dataset: import.meta.env.VITE_SANITY_DATASET || 'production',
   useCdn: true,
   apiVersion: '2026-04-18',
 });
@@ -17,6 +17,61 @@ export function urlFor(source) {
   return builder.image(source);
 }
 
+// Fetch all portfolio sections in a single GROQ request
+export async function getPortfolioData() {
+  const query = `{
+    "hero": *[_type == "hero"][0] {
+      name,
+      greeting,
+      roles,
+      bio,
+      location,
+      profileImage,
+      resumeFile {
+        asset-> {
+          url
+        }
+      },
+      socialLinks
+    },
+    "about": *[_type == "about"][0] {
+      title,
+      subtitle,
+      aboutImage,
+      heading,
+      paragraphs,
+      stats,
+      techStack
+    },
+    "projects": *[_type == "project"] | order(order asc) {
+      _id,
+      name,
+      "slug": slug.current,
+      description,
+      longDescription,
+      image,
+      technologies,
+      github,
+      demo,
+      category,
+      featured,
+      order
+    },
+    "skills": *[_type == "skill"] | order(order asc) {
+      _id,
+      title,
+      description,
+      icon,
+      iconColor,
+      technologies,
+      highlights,
+      gradientColor,
+      order
+    }
+  }`;
+  return client.fetch(query);
+}
+
 // Fetch hero section data
 export async function getHero() {
   const query = `*[_type == "hero"][0] {
@@ -24,6 +79,7 @@ export async function getHero() {
     greeting,
     roles,
     bio,
+    location,
     profileImage,
     resumeFile {
       asset-> {
@@ -95,6 +151,7 @@ export async function getSkills() {
     icon,
     iconColor,
     technologies,
+    highlights,
     gradientColor,
     order
   }`;

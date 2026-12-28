@@ -79,7 +79,7 @@ const ProjectCard = ({ project }) => {
                         {techItems.map((tech, index) => (
                             <div key={index} className='inline-flex items-center gap-1.5 bg-zinc-950/80 border border-zinc-800/80 px-2.5 py-1 rounded-md'>
                                 <span className='text-xs flex justify-center'>
-                                    {getIcon(tech.icon, getIconColor(tech.icon))}
+                                    {getIcon(tech.icon, tech.color || getIconColor(tech.icon))}
                                 </span>
                                 <span className='text-[11px] text-zinc-300 font-medium'>{tech.name}</span>
                             </div>

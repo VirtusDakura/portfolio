@@ -47,6 +47,13 @@ export default defineType({
             },
         }),
         defineField({
+            name: 'location',
+            title: 'Location',
+            type: 'string',
+            initialValue: 'Accra, Ghana',
+            description: 'Shown in the Hero badge and footer (e.g., "Accra, Ghana")',
+        }),
+        defineField({
             name: 'socialLinks',
             title: 'Social Links',
             type: 'object',
@@ -55,6 +62,12 @@ export default defineType({
                 { name: 'linkedin', title: 'LinkedIn URL', type: 'url' },
                 { name: 'twitter', title: 'Twitter URL', type: 'url' },
                 { name: 'email', title: 'Email Address', type: 'string' },
+                {
+                    name: 'whatsapp',
+                    title: 'WhatsApp Number',
+                    type: 'string',
+                    description: 'Digits only with country code, no "+" or spaces (e.g., "233596621148")',
+                },
             ],
         }),
     ],

@@ -1,6 +1,6 @@
 # 🎨 Sanity Studio — Virtus Dakura Portfolio CMS
 
-This directory contains the **Sanity Studio v3** headless CMS configuration for managing portfolio content dynamically.
+This directory contains the **Sanity Studio v5** headless CMS configuration for managing portfolio content dynamically.
 
 ---
 
@@ -10,8 +10,8 @@ Sanity Studio is configured with 4 active content models (`studio/schemaTypes`):
 
 | Schema File | Content Model | Purpose |
 |-------------|---------------|---------|
-| `hero.ts` | **Hero Section** | Manages name, roles, intro bio, social links, profile image, and resume asset. |
-| `about.ts` | **About Section** | Manages bio paragraphs, engineering principles, and core technologies stack. |
+| `hero.ts` | **Hero Section** | Manages name, greeting, roles, intro bio, location, social/WhatsApp links, profile image, and resume asset. |
+| `about.ts` | **About Section** | Manages bio paragraphs, stats, about image, and core technologies stack. |
 | `project.ts` | **Projects** | Manages project showcases with images, category filters, tech stack tags, live demo & GitHub URLs. |
 | `skill.ts` | **Capabilities (Services)** | Manages technical domains, icons, technologies, and deliverable highlights. |
 

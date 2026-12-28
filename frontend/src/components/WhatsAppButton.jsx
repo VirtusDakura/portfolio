@@ -1,5 +1,6 @@
 import React from 'react';
 import { FaWhatsapp } from 'react-icons/fa';
+import { usePortfolioData, DEFAULT_CONTACT } from '../hooks/usePortfolioData';
 
 /**
  * WhatsAppButton Component
@@ -10,7 +11,8 @@ import { FaWhatsapp } from 'react-icons/fa';
  * @component
  */
 const WhatsAppButton = () => {
-    const phoneNumber = '233596621148'; // Formatted for WhatsApp URL (no spaces or '+')
+    const { data: portfolio } = usePortfolioData();
+    const phoneNumber = portfolio?.hero?.socialLinks?.whatsapp || DEFAULT_CONTACT.whatsapp;
     const message = encodeURIComponent("Hello Virtus! I'm interested in working with you.");
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 

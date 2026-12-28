@@ -17,7 +17,8 @@ A modern, high-performance developer portfolio website built with **React**, **V
 - **Vite**: Ultra-fast HMR and optimized production bundle building.
 - **Tailwind CSS**: Custom utility design system with cross-browser scrollbar hiding.
 - **Sanity CMS**: Headless CMS for project and bio management.
-- **Lucide & React Icons**: Icon mapping integration across technologies and services.
+- **TanStack React Query**: Cached CMS data fetching with a unified GROQ query.
+- **React Icons**: Icon mapping integration across technologies and services.
 
 ### 🎯 Portfolio Sections
 - **Hero**: Introduction with animated titles, resume download link, and social links.
