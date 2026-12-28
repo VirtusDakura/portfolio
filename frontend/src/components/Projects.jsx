@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { FaGithub } from 'react-icons/fa';
 import ScrollAnimation from './ScrollAnimation';
 import ProjectCard from './ProjectCard';
+import ProjectModal from './ProjectModal';
 import { usePortfolioData, DEFAULT_CONTACT } from '../hooks/usePortfolioData';
 
 const Projects = () => {
     const [filter, setFilter] = useState('All');
+    const [selectedProject, setSelectedProject] = useState(null);
     const categories = ['All', 'Full-Stack', 'Frontend', 'Backend', 'Mobile', 'Other'];
 
     const { data: portfolio, isLoading: loading, isError, refetch } = usePortfolioData();
@@ -153,6 +155,7 @@ const Projects = () => {
                                     >
                                         <ProjectCard
                                             project={project}
+                                            onOpenDetails={setSelectedProject}
                                         />
                                     </div>
                                 ))}
@@ -186,6 +189,11 @@ const Projects = () => {
                     </div>
                 </ScrollAnimation>
             </div>
+
+            <ProjectModal
+                project={selectedProject}
+                onClose={() => setSelectedProject(null)}
+            />
         </section>
     );
 };

@@ -70,7 +70,7 @@ const Contact = () => {
 
                             <div>
                                 <div className='w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-xl mb-3 sm:mb-4 group-hover:bg-indigo-500/20 transition-colors duration-200'>
-                                    <FaEnvelope />
+                                    <FaEnvelope aria-hidden="true" />
                                 </div>
                                 <h3 className='text-lg font-bold text-white tracking-tight mb-1'>Direct Email</h3>
                                 <p className='text-xs text-zinc-400 leading-relaxed mb-4'>
@@ -82,6 +82,7 @@ const Contact = () => {
                                 <div className='flex items-center justify-between bg-zinc-950/90 border border-zinc-800/80 rounded-xl p-2.5'>
                                     <span className='text-xs font-mono text-zinc-200 truncate pr-2'>{emailAddress}</span>
                                     <button
+                                        type="button"
                                         onClick={handleCopyEmail}
                                         className={`flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg transition-all duration-200 cursor-pointer shrink-0 active:scale-95 ${
                                             copied
@@ -89,7 +90,7 @@ const Contact = () => {
                                                 : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200'
                                         }`}
                                     >
-                                        {copied ? <FaCheck className='text-white' /> : <FaCopy />}
+                                        {copied ? <FaCheck className='text-white' aria-hidden="true" /> : <FaCopy aria-hidden="true" />}
                                         <span>{copied ? 'Copied!' : 'Copy'}</span>
                                     </button>
                                 </div>
@@ -98,7 +99,7 @@ const Contact = () => {
                                     href={`mailto:${emailAddress}`}
                                     className='w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium py-2.5 rounded-xl shadow-[0_0_15px_rgba(99,102,241,0.3)] hover:shadow-[0_0_20px_rgba(99,102,241,0.5)] transition-all duration-200 active:scale-95'
                                 >
-                                    <FaPaperPlane className='text-xs' />
+                                    <FaPaperPlane className='text-xs' aria-hidden="true" />
                                     <span>Send Email Now</span>
                                 </a>
                             </div>
@@ -110,7 +111,7 @@ const Contact = () => {
 
                             <div>
                                 <div className='w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl mb-3 sm:mb-4 group-hover:bg-emerald-500/20 transition-colors duration-200 relative'>
-                                    <FaWhatsapp />
+                                    <FaWhatsapp aria-hidden="true" />
                                     <span className='absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full border-2 border-zinc-950 flex items-center justify-center'>
                                         <span className='w-1.5 h-1.5 rounded-full bg-emerald-300 animate-ping'></span>
                                     </span>
@@ -128,7 +129,7 @@ const Contact = () => {
                                     rel='noopener noreferrer'
                                     className='w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-medium py-2.5 rounded-xl shadow-[0_0_15px_rgba(37,211,102,0.3)] hover:shadow-[0_0_20px_rgba(37,211,102,0.5)] transition-all duration-200 active:scale-95'
                                 >
-                                    <FaWhatsapp className='text-sm' />
+                                    <FaWhatsapp className='text-sm' aria-hidden="true" />
                                     <span>Start Direct WhatsApp Chat</span>
                                 </a>
                             </div>
@@ -140,7 +141,7 @@ const Contact = () => {
 
                             <div>
                                 <div className='w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 text-xl mb-3 sm:mb-4 group-hover:bg-sky-500/20 transition-colors duration-200'>
-                                    <FaLinkedin />
+                                    <FaLinkedin aria-hidden="true" />
                                 </div>
                                 <h3 className='text-lg font-bold text-white tracking-tight mb-1'>Professional Networks</h3>
                                 <p className='text-xs text-zinc-400 leading-relaxed mb-4'>
@@ -155,7 +156,7 @@ const Contact = () => {
                                     rel='noopener noreferrer'
                                     className='w-full flex items-center justify-center gap-2 bg-zinc-950/80 border border-zinc-800 hover:border-sky-500/50 text-zinc-200 hover:text-white text-xs font-medium py-2.5 rounded-xl transition-all duration-200 active:scale-95'
                                 >
-                                    <FaLinkedin className='text-sky-400 text-sm' />
+                                    <FaLinkedin className='text-sky-400 text-sm' aria-hidden="true" />
                                     <span>LinkedIn Profile</span>
                                 </a>
                                 <a
@@ -164,7 +165,7 @@ const Contact = () => {
                                     rel='noopener noreferrer'
                                     className='w-full flex items-center justify-center gap-2 bg-zinc-950/80 border border-zinc-800 hover:border-zinc-700 text-zinc-200 hover:text-white text-xs font-medium py-2.5 rounded-xl transition-all duration-200 active:scale-95'
                                 >
-                                    <FaGithub className='text-zinc-300 text-sm' />
+                                    <FaGithub className='text-zinc-300 text-sm' aria-hidden="true" />
                                     <span>GitHub Profile</span>
                                 </a>
                             </div>

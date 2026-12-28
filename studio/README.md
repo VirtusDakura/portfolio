@@ -6,14 +6,15 @@ This directory contains the **Sanity Studio v5** headless CMS configuration for 
 
 ## 📌 Content Schemas
 
-Sanity Studio is configured with 4 active content models (`studio/schemaTypes`):
+Sanity Studio is configured with 5 active content models (`studio/schemaTypes`):
 
 | Schema File | Content Model | Purpose |
 |-------------|---------------|---------|
 | `hero.ts` | **Hero Section** | Manages name, greeting, roles, intro bio, location, social/WhatsApp links, profile image, and resume asset. |
 | `about.ts` | **About Section** | Manages bio paragraphs, stats, about image, and core technologies stack. |
-| `project.ts` | **Projects** | Manages project showcases with images, category filters, tech stack tags, live demo & GitHub URLs. |
+| `project.ts` | **Projects** | Manages project showcases, case-study fields (role, timeline, problem, solution, impact), images, tags, and links. |
 | `skill.ts` | **Capabilities (Services)** | Manages technical domains, icons, technologies, and deliverable highlights. |
+| `experience.ts` | **Experience & Education** | Manages work history and education timeline entries. |
 
 ---
 

@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { usePortfolioData } from '../hooks/usePortfolioData';
 
-const NAV_ITEMS = [
+const BASE_NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Capabilities' },
@@ -13,6 +14,19 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
+  const { data: portfolio } = usePortfolioData();
+  const hasExperience = (portfolio?.experiences?.length || 0) > 0;
+
+  const navItems = useMemo(() => {
+    if (!hasExperience) return BASE_NAV_ITEMS;
+    return [
+      BASE_NAV_ITEMS[0],
+      BASE_NAV_ITEMS[1],
+      { id: 'experience', label: 'Experience' },
+      ...BASE_NAV_ITEMS.slice(2),
+    ];
+  }, [hasExperience]);
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -21,16 +35,16 @@ const Navbar = () => {
       const isAtBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
       if (isAtBottom) {
-        setActiveSection(NAV_ITEMS[NAV_ITEMS.length - 1].id);
+        setActiveSection(navItems[navItems.length - 1].id);
         return;
       }
 
       // ScrollSpy section detection
       const scrollPosition = window.scrollY + 180;
-      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
-        const section = document.getElementById(NAV_ITEMS[i].id);
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const section = document.getElementById(navItems[i].id);
         if (section && scrollPosition >= section.offsetTop) {
-          setActiveSection(NAV_ITEMS[i].id);
+          setActiveSection(navItems[i].id);
           break;
         }
       }
@@ -39,7 +53,7 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [navItems]);
 
   // Lock vertical scroll only while mobile menu is open (without overriding overflow-x: hidden)
   useEffect(() => {
@@ -93,7 +107,7 @@ const Navbar = () => {
 
             {/* Desktop Navigation */}
             <div className='hidden lg:flex space-x-6 xl:space-x-8'>
-              {NAV_ITEMS.map((item) => {
+              {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
                   <a
@@ -174,7 +188,7 @@ const Navbar = () => {
           onClick={(e) => e.stopPropagation()}
         >
           <div className='space-y-3.5 text-center w-full max-w-xs'>
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <div key={item.id}>
