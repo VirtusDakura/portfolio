@@ -49,6 +49,11 @@ export async function getPortfolioData() {
       "slug": slug.current,
       description,
       longDescription,
+      role,
+      timeline,
+      problem,
+      solution,
+      impact,
       image,
       technologies,
       github,
@@ -66,6 +71,19 @@ export async function getPortfolioData() {
       technologies,
       highlights,
       gradientColor,
+      order
+    },
+    "experiences": *[_type == "experience"] | order(order asc) {
+      _id,
+      type,
+      role,
+      organization,
+      location,
+      period,
+      current,
+      summary,
+      highlights,
+      technologies,
       order
     }
   }`;

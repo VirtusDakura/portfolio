@@ -7,6 +7,7 @@ import TechBackground from './components/TechBackground';
 // Page sections
 import Hero from './components/Hero';
 import About from './components/About';
+import Experience from './components/Experience';
 import Service from './components/Service';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
@@ -37,6 +38,9 @@ function App() {
 
           {/* About Section - Personal & Professional Info */}
           <About />
+
+          {/* Experience & Education Section - Shown when published in Sanity */}
+          <Experience />
 
           {/* Services Section - Skills & Expertise */}
           <Service />

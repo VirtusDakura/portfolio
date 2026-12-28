@@ -1,9 +1,9 @@
 import React from 'react';
-import { FaGithub, FaExternalLinkAlt, FaCode } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaCode, FaInfoCircle } from 'react-icons/fa';
 import { getIcon, getIconColor, normalizeTechItems } from '../utils/iconMap';
 import { urlFor } from '../utils/sanity';
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, onOpenDetails }) => {
     const getImageUrl = (proj) => {
         if (proj.image) {
             try {
@@ -25,7 +25,12 @@ const ProjectCard = ({ project }) => {
 
             <div>
                 {/* Image Preview Container */}
-                <div className='relative overflow-hidden aspect-video bg-zinc-950 border-b border-zinc-800/80 flex items-center justify-center'>
+                <button
+                    type="button"
+                    onClick={() => onOpenDetails?.(project)}
+                    aria-label={`View case study for ${project.name}`}
+                    className='relative overflow-hidden aspect-video w-full bg-zinc-950 border-b border-zinc-800/80 flex items-center justify-center cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-400'
+                >
                     {imageUrl ? (
                         <img
                             src={imageUrl}
@@ -62,13 +67,19 @@ const ProjectCard = ({ project }) => {
                             </span>
                         )}
                     </div>
-                </div>
+                </button>
 
                 {/* Card Main Content */}
                 <div className='p-5 sm:p-6'>
-                    <h3 className='text-lg sm:text-xl font-bold text-white tracking-tight group-hover/project:text-indigo-300 transition-colors duration-200 mb-2 leading-snug'>
-                        {project.name}
-                    </h3>
+                    <button
+                        type="button"
+                        onClick={() => onOpenDetails?.(project)}
+                        className='text-left cursor-pointer focus:outline-none focus-visible:underline'
+                    >
+                        <h3 className='text-lg sm:text-xl font-bold text-white tracking-tight group-hover/project:text-indigo-300 transition-colors duration-200 mb-2 leading-snug'>
+                            {project.name}
+                        </h3>
+                    </button>
 
                     <p className='text-zinc-400 text-xs sm:text-sm leading-relaxed mb-5 line-clamp-3'>
                         {project.longDescription || project.description}
@@ -89,7 +100,17 @@ const ProjectCard = ({ project }) => {
             </div>
 
             {/* Direct Actions Footer */}
-            <div className='p-5 sm:p-6 pt-0 border-t border-zinc-800/40 mt-auto flex items-center gap-2.5 sm:gap-3'>
+            <div className='p-5 sm:p-6 pt-0 border-t border-zinc-800/40 mt-auto flex items-center gap-2'>
+                <button
+                    type="button"
+                    onClick={() => onOpenDetails?.(project)}
+                    className='flex items-center justify-center gap-1.5 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-indigo-500/50 text-zinc-200 hover:text-white py-2 sm:py-2.5 px-3 rounded-xl text-xs font-medium transition-all duration-200 cursor-pointer active:scale-95'
+                    title="View Project Details"
+                >
+                    <FaInfoCircle size={12} className="text-indigo-400" />
+                    <span>Details</span>
+                </button>
+
                 {project.demo ? (
                     <a
                         href={project.demo}
@@ -107,7 +128,7 @@ const ProjectCard = ({ project }) => {
                         href={project.github}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='flex items-center justify-center gap-2 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 text-zinc-200 hover:text-white py-2 sm:py-2.5 px-3.5 sm:px-4 rounded-xl text-xs font-medium transition-all duration-200 active:scale-95'
+                        className='flex items-center justify-center gap-1.5 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 text-zinc-200 hover:text-white py-2 sm:py-2.5 px-3 rounded-xl text-xs font-medium transition-all duration-200 active:scale-95'
                         title="View Source Code"
                     >
                         <FaGithub size={13} />
