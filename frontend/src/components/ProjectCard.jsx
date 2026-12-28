@@ -1,14 +1,14 @@
 import React from 'react';
 import { FaGithub, FaExternalLinkAlt, FaCode } from 'react-icons/fa';
-import { getIcon, getIconColor } from '../utils/iconMap';
+import { getIcon, getIconColor, normalizeTechItems } from '../utils/iconMap';
 import { urlFor } from '../utils/sanity';
 
 const ProjectCard = ({ project }) => {
     const getImageUrl = (proj) => {
         if (proj.image) {
             try {
-                return urlFor(proj.image).width(800).url();
-            } catch (e) {
+                return urlFor(proj.image).width(800).auto('format').quality(80).url();
+            } catch {
                 return proj.imageUrl || null;
             }
         }
@@ -16,18 +16,10 @@ const ProjectCard = ({ project }) => {
     };
 
     const imageUrl = getImageUrl(project);
-
-    // Normalize technologies array (handles both simple strings and objects)
-    const techItems = project.technologies?.map(tech => {
-        if (typeof tech === 'string') {
-            const normalizedIcon = tech.toLowerCase().replace(/[\s\.\(\)\+\-\#]/g, '');
-            return { name: tech, icon: normalizedIcon };
-        }
-        return tech;
-    }) || [];
+    const techItems = normalizeTechItems(project.technologies);
 
     return (
-        <div className="group/project relative bg-zinc-900/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-zinc-800/80 hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between h-full shadow-lg hover:shadow-[0_0_30px_rgba(99,102,241,0.12)] cursor-pointer">
+        <div className="group/project relative bg-zinc-900/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-zinc-800/80 hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between h-full shadow-lg hover:shadow-[0_0_30px_rgba(99,102,241,0.12)]">
             {/* Top accent gradient line */}
             <div className='absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 opacity-0 group-hover/project:opacity-100 transition-opacity duration-300 z-20'></div>
 
@@ -38,6 +30,8 @@ const ProjectCard = ({ project }) => {
                         <img
                             src={imageUrl}
                             alt={project.name}
+                            loading="lazy"
+                            decoding="async"
                             className='w-full h-full object-cover group-hover/project:scale-105 transition-transform duration-500 ease-out'
                         />
                     ) : (

@@ -7,7 +7,7 @@ import ProjectCard from './ProjectCard';
 
 const Projects = () => {
     const [filter, setFilter] = useState('All');
-    const categories = ['All', 'Full-Stack', 'Frontend', 'Backend', 'Mobile'];
+    const categories = ['All', 'Full-Stack', 'Frontend', 'Backend', 'Mobile', 'Other'];
 
     const { data: fetchedProjects = [], isLoading: loading } = useQuery({
         queryKey: ['projects'],
@@ -81,7 +81,7 @@ const Projects = () => {
 
     if (loading) {
         return (
-            <section id='projects' className='text-white py-16 sm:py-24 border-t border-zinc-800/60'>
+            <section id='projects' className='scroll-mt-20 text-white py-16 sm:py-24 border-t border-zinc-800/60'>
                 <div className='container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-28'>
                     <div className='animate-pulse'>
                         <div className='h-8 bg-zinc-800 rounded w-48 mb-4'></div>
@@ -98,7 +98,7 @@ const Projects = () => {
     }
 
     return (
-        <section id='projects' className='text-white py-10 sm:py-16 border-t border-zinc-800/60'>
+        <section id='projects' className='scroll-mt-20 text-white py-10 sm:py-16 border-t border-zinc-800/60'>
             <div className='container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-28'>
                 {/* Section Header */}
                 <ScrollAnimation direction="up">
@@ -168,7 +168,7 @@ const Projects = () => {
                             className='inline-flex items-center gap-2.5 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800/80 hover:border-zinc-700 text-white px-6 py-3 rounded-xl transition-all duration-200 cursor-pointer text-xs sm:text-sm font-medium shadow-md hover:shadow-[0_0_20px_rgba(99,102,241,0.2)] active:scale-95'
                         >
                             <FaGithub size={18} className='text-indigo-400' />
-                            <span>View GitHub Organization</span>
+                            <span>View GitHub Profile</span>
                         </a>
                     </div>
                 </ScrollAnimation>

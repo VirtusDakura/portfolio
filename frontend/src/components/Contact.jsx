@@ -1,22 +1,45 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { FaEnvelope, FaWhatsapp, FaLinkedin, FaGithub, FaMapMarkerAlt, FaCopy, FaCheck, FaPaperPlane } from 'react-icons/fa';
 import ScrollAnimation from './ScrollAnimation';
 
 const Contact = () => {
     const [copied, setCopied] = useState(false);
+    const copyTimerRef = useRef(null);
     const emailAddress = 'dakuravirtus@gmail.com';
     const phoneNumber = '233596621148';
     const whatsappMessage = encodeURIComponent("Hello Virtus! I'm interested in collaborating or discussing a project.");
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
 
-    const handleCopyEmail = () => {
-        navigator.clipboard.writeText(emailAddress);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+    useEffect(() => {
+        return () => {
+            if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+        };
+    }, []);
+
+    const handleCopyEmail = async () => {
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(emailAddress);
+            } else {
+                const textArea = document.createElement('textarea');
+                textArea.value = emailAddress;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+            }
+            setCopied(true);
+            if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+            copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+        } catch {
+            setCopied(false);
+        }
     };
 
     return (
-        <section id='contact' className='text-white py-10 sm:py-16 border-t border-zinc-800/60 pb-8'>
+        <section id='contact' className='scroll-mt-20 text-white py-10 sm:py-16 border-t border-zinc-800/60 pb-8'>
             <div className='container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-28'>
                 {/* Section Header */}
                 <ScrollAnimation direction="up">
@@ -142,13 +165,13 @@ const Contact = () => {
                 </ScrollAnimation>
 
                 {/* Footer Copyright */}
-                <div className='border-t border-zinc-800/60 pt-8 text-center text-xs text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-3'>
+                <footer className='border-t border-zinc-800/60 pt-8 text-center text-xs text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-3'>
                     <div className='flex items-center gap-2 text-zinc-400'>
-                        <FaMapMarkerAlt className='text-indigo-400 text-xs' />
+                        <FaMapMarkerAlt className='text-indigo-400 text-xs' aria-hidden="true" />
                         <span>Accra, Ghana • Open to Remote Worldwide</span>
                     </div>
                     <span>&copy; {new Date().getFullYear()} Virtus Dakura. All rights reserved.</span>
-                </div>
+                </footer>
             </div>
         </section>
     );

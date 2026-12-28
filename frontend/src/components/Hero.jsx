@@ -1,7 +1,6 @@
-import React, { useMemo, useState, useEffect, useCallback } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { FaGithub, FaLinkedin, FaDownload, FaArrowDown, FaTwitter, FaEnvelope, FaMapMarkerAlt, FaCode } from 'react-icons/fa';
-import ScrollAnimation from './ScrollAnimation';
 import { getHero, urlFor } from '../utils/sanity';
 
 const Hero = () => {
@@ -61,11 +60,14 @@ const Hero = () => {
     const name = heroData?.name || 'Virtus Dakura';
     const bio = heroData?.bio || 'Passionate software engineer building high-performance web applications, scalable backend APIs, and modern user interfaces.';
     const socialLinks = heroData?.socialLinks || {};
-    const resumeUrl = heroData?.resumeFile?.asset?.url || null;
+    const rawResumeUrl = heroData?.resumeFile?.asset?.url || null;
+    const resumeDownloadUrl = rawResumeUrl
+        ? `${rawResumeUrl}${rawResumeUrl.includes('?') ? '&' : '?'}dl=Virtus_Dakura_Resume.pdf`
+        : null;
 
     const profileImageUrl = heroData?.profileImage
-        ? urlFor(heroData.profileImage).width(600).auto('format').url()
-        : null;
+        ? urlFor(heroData.profileImage).width(600).auto('format').quality(80).url()
+        : '/Profile.png';
 
     if (loading) {
         return (
@@ -92,7 +94,7 @@ const Hero = () => {
             <div className='container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-28 relative z-10'>
                 <div className='flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-14'>
                     {/* Left Column: Intro & Headline */}
-                    <ScrollAnimation direction="left" delay={200} className='w-full lg:w-7/12 text-left order-2 lg:order-1'>
+                    <div className='w-full lg:w-7/12 text-left order-2 lg:order-1'>
 
 
                         {/* Title & Headline */}
@@ -120,16 +122,18 @@ const Hero = () => {
                                 <FaCode />
                                 View Featured Work
                             </button>
-                            <a
-                                href={resumeUrl}
-                                download="Virtus_Dakura_Resume.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className='bg-zinc-900/90 border border-zinc-800 text-zinc-200 hover:border-zinc-700 hover:text-white hover:bg-zinc-800 px-6 py-3 rounded-lg font-medium transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer text-sm sm:text-base'
-                            >
-                                <FaDownload />
-                                Download Resume
-                            </a>
+                            {resumeDownloadUrl && (
+                                <a
+                                    href={resumeDownloadUrl}
+                                    download="Virtus_Dakura_Resume.pdf"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className='bg-zinc-900/90 border border-zinc-800 text-zinc-200 hover:border-zinc-700 hover:text-white hover:bg-zinc-800 px-6 py-3 rounded-lg font-medium transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer text-sm sm:text-base'
+                                >
+                                    <FaDownload />
+                                    Download Resume
+                                </a>
+                            )}
                         </div>
 
                         {/* Social Links */}
@@ -164,10 +168,10 @@ const Hero = () => {
                                 </a>
                             )}
                         </div>
-                    </ScrollAnimation>
+                    </div>
 
                     {/* Right Column: Profile Portrait */}
-                    <ScrollAnimation direction="right" delay={400} className='w-full lg:w-5/12 flex items-center justify-center order-1 lg:order-2'>
+                    <div className='w-full lg:w-5/12 flex items-center justify-center order-1 lg:order-2'>
                         <div className='relative group flex items-center justify-center'>
                             {/* Outer ambient glow */}
                             <div className='absolute w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 bg-indigo-500/15 rounded-full blur-3xl opacity-50 group-hover:opacity-80 transition-opacity duration-500 pointer-events-none'></div>
@@ -177,6 +181,12 @@ const Hero = () => {
                                 <img
                                     src={profileImageUrl}
                                     alt={name}
+                                    fetchPriority="high"
+                                    decoding="async"
+                                    onError={(e) => {
+                                        e.currentTarget.onerror = null;
+                                        e.currentTarget.src = '/Profile.png';
+                                    }}
                                     className='relative w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]'
                                     style={{
                                         maskImage: 'linear-gradient(to bottom, black 0%, black 65%, transparent 90%), linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
@@ -194,7 +204,7 @@ const Hero = () => {
                                 </span>
                             </div>
                         </div>
-                    </ScrollAnimation>
+                    </div>
                 </div>
 
                 {/* Scroll Indicator */}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { FaCode, FaLayerGroup, FaBolt, FaCheckCircle } from 'react-icons/fa';
 import ScrollAnimation from './ScrollAnimation';
@@ -24,15 +24,8 @@ const About = () => {
     const allTechItems = fetchedTechStack || DEFAULT_TECH_STACK;
 
     const aboutImageUrl = aboutData?.aboutImage
-        ? urlFor(aboutData.aboutImage).width(800).url()
+        ? urlFor(aboutData.aboutImage).width(800).auto('format').quality(80).url()
         : '/Profile.png';
-
-    useEffect(() => {
-        const img = new Image();
-        img.onload = () => setImageLoaded(true);
-        img.onerror = () => setImageLoaded(true);
-        img.src = aboutImageUrl;
-    }, [aboutImageUrl]);
 
     const engineeringPrinciples = [
         {
@@ -71,7 +64,7 @@ const About = () => {
 
     if (loading) {
         return (
-            <section id='about' className='text-white py-12 sm:py-20'>
+            <section id='about' className='scroll-mt-20 text-white py-12 sm:py-20'>
                 <div className='container mx-auto px-4 text-center'>
                     <div className='animate-pulse max-w-4xl mx-auto'>
                         <div className='h-8 bg-zinc-800 rounded w-32 mb-4 mx-auto'></div>
@@ -84,7 +77,7 @@ const About = () => {
     }
 
     return (
-        <section id='about' className='text-white py-10 sm:py-16 border-t border-zinc-800/60'>
+        <section id='about' className='scroll-mt-20 text-white py-10 sm:py-16 border-t border-zinc-800/60'>
             <div className='container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-28'>
                 {/* Section Header */}
                 <ScrollAnimation direction="up" delay={100} className='mb-8 sm:mb-10'>
@@ -115,6 +108,8 @@ const About = () => {
                                         <img
                                             src={aboutImageUrl}
                                             alt="Virtus Dakura - Software Engineer"
+                                            loading="lazy"
+                                            decoding="async"
                                             className={`relative w-full h-80 sm:h-[28rem] rounded-2xl object-cover transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-90'}`}
                                             onLoad={() => setImageLoaded(true)}
                                             onError={(e) => {
@@ -223,9 +218,9 @@ const About = () => {
                                 const sublabel = getTechSublabel(tech.icon, tech.sublabel);
 
                                 return (
-                                    <div key={index} className='snap-center group/tech'>
+                                    <div key={tech.name || index} className='snap-center group/tech'>
                                         <div
-                                            className={`relative bg-zinc-900/60 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 border border-zinc-800/80 ${brandGlow} cursor-pointer transition-all duration-200 flex flex-col items-center justify-center text-center h-22 sm:h-28 overflow-hidden shadow-sm`}
+                                            className={`relative bg-zinc-900/60 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 border border-zinc-800/80 ${brandGlow} transition-all duration-200 flex flex-col items-center justify-center text-center h-22 sm:h-28 overflow-hidden shadow-sm`}
                                         >
                                             {/* Icon centered wrapper */}
                                             <div className='relative w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center text-lg sm:text-2xl mb-1 sm:mb-1.5 group-hover/tech:scale-110 transition-transform duration-200 ease-out'>
@@ -238,7 +233,7 @@ const About = () => {
                                             </p>
 
                                             {/* Tech Sublabel */}
-                                            <p className='relative text-[9px] sm:text-[10px] text-zinc-500 group-hover/tech:text-zinc-400 transition-colors duration-200 font-normal leading-tight text-center truncate w-full px-0.5 mt-0.5'>
+                                            <p className='relative text-[9px] sm:text-[10px] text-zinc-400 group-hover/tech:text-zinc-300 transition-colors duration-200 font-normal leading-tight text-center truncate w-full px-0.5 mt-0.5'>
                                                 {sublabel}
                                             </p>
                                         </div>

@@ -6,7 +6,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
 
   <!-- Primary Meta Tags -->
   <title>Virtus Dakura | Software Engineer</title>
@@ -18,6 +20,7 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Virtus Dakura" />
   <meta property="og:url" content="https://virtus-dakura.vercel.app/" />
   <meta property="og:title" content="Virtus Dakura | Software Engineer" />
   <meta property="og:description"
@@ -25,12 +28,34 @@
   <meta property="og:image" content="https://virtus-dakura.vercel.app/Profile.png" />
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://virtus-dakura.vercel.app/" />
-  <meta property="twitter:title" content="Virtus Dakura | Software Engineer" />
-  <meta property="twitter:description"
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://virtus-dakura.vercel.app/" />
+  <meta name="twitter:title" content="Virtus Dakura | Software Engineer" />
+  <meta name="twitter:description"
     content="Portfolio of Virtus Dakura, a passionate Software Engineer specializing in React, Node.js, and modern web technologies. Explore my projects and skills." />
-  <meta property="twitter:image" content="https://virtus-dakura.vercel.app/Profile.png" />
+  <meta name="twitter:image" content="https://virtus-dakura.vercel.app/Profile.png" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Virtus Dakura",
+      "jobTitle": "Software Engineer",
+      "url": "https://virtus-dakura.vercel.app/",
+      "image": "https://virtus-dakura.vercel.app/Profile.png",
+      "email": "mailto:dakuravirtus@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Accra",
+        "addressCountry": "GH"
+      },
+      "sameAs": [
+        "https://github.com/VirtusDakura",
+        "https://linkedin.com/in/virtus-dakura"
+      ]
+    }
+  </script>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
