@@ -1,23 +1,22 @@
 import React, { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { FaCode, FaLayerGroup, FaBolt, FaCheckCircle } from 'react-icons/fa';
 import ScrollAnimation from './ScrollAnimation';
-import { getAbout, urlFor } from '../utils/sanity';
+import { urlFor } from '../utils/sanity';
 import { getIcon, getIconColor, getTechSublabel, getBrandGlow, getTechCategory, DEFAULT_TECH_STACK } from '../utils/iconMap';
+import { usePortfolioData } from '../hooks/usePortfolioData';
 
 const About = () => {
     const [imageLoaded, setImageLoaded] = useState(false);
     const [activeCategory, setActiveCategory] = useState('All');
 
-    const { data: aboutData, isLoading: loading } = useQuery({
-        queryKey: ['about'],
-        queryFn: getAbout
-    });
+    const { data: portfolio, isLoading: loading } = usePortfolioData();
+    const aboutData = portfolio?.about;
 
     const title = aboutData?.title || 'About Me';
     const subtitle = aboutData?.subtitle || 'Engineering background, technical principles, and core competencies.';
     const heading = aboutData?.heading || 'Building modern, reliable software solutions.';
     const paragraphs = aboutData?.paragraphs || [];
+    const stats = aboutData?.stats?.filter((s) => s?.number && s?.label) || [];
     
     // Use fetched Sanity tech stack if non-empty, otherwise fallback to rich default stack
     const fetchedTechStack = aboutData?.techStack && aboutData.techStack.length > 0 ? aboutData.techStack : null;
@@ -25,7 +24,7 @@ const About = () => {
 
     const aboutImageUrl = aboutData?.aboutImage
         ? urlFor(aboutData.aboutImage).width(800).auto('format').quality(80).url()
-        : '/Profile.png';
+        : '/Profile.webp';
 
     const engineeringPrinciples = [
         {
@@ -114,7 +113,7 @@ const About = () => {
                                             onLoad={() => setImageLoaded(true)}
                                             onError={(e) => {
                                                 e.target.onerror = null;
-                                                e.target.src = '/Profile.png';
+                                                e.target.src = '/Profile.webp';
                                                 setImageLoaded(true);
                                             }}
                                         />
@@ -144,6 +143,22 @@ const About = () => {
                                     </p>
                                 )}
                             </div>
+
+                            {stats.length > 0 && (
+                                <div className='grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6 sm:mb-8'>
+                                    {stats.map((stat, index) => (
+                                        <div
+                                            key={stat.label || index}
+                                            className='bg-zinc-900/60 border border-zinc-800/80 rounded-xl px-4 py-3'
+                                        >
+                                            <div className='text-xl sm:text-2xl font-extrabold text-indigo-400 tracking-tight'>
+                                                {stat.number}
+                                            </div>
+                                            <div className='text-xs text-zinc-400 mt-0.5'>{stat.label}</div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
 
                         {/* Engineering Principles Grid (2 Rows x 2 Columns) */}
@@ -243,9 +258,11 @@ const About = () => {
                         </div>
 
                         {/* Mobile Horizontal Swipe Arrow Hint */}
-                        <div className='flex sm:hidden items-center justify-end mt-1.5 text-indigo-400 text-sm font-bold'>
-                            <span className='animate-pulse'>→</span>
-                        </div>
+                        {filteredTech.length > 2 && (
+                            <div className='flex sm:hidden items-center justify-end mt-1.5 text-indigo-400 text-sm font-bold' aria-hidden="true">
+                                <span className='animate-pulse'>→</span>
+                            </div>
+                        )}
                     </ScrollAnimation>
                 </div>
             </div>

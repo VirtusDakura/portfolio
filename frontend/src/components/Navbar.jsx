@@ -80,21 +80,30 @@ const Navbar = () => {
         }`}>
           <div className='flex justify-between items-center h-16 sm:h-18 md:h-20'>
             {/* Logo */}
-            <button 
-              onClick={() => scrollToSection('home')}
-              className='text-lg sm:text-xl md:text-2xl font-mono font-bold tracking-tight text-white cursor-pointer bg-transparent border-0 p-0'
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('home');
+              }}
+              className='text-lg sm:text-xl md:text-2xl font-mono font-bold tracking-tight text-white cursor-pointer'
             >
               &lt;<span className="text-indigo-400">Virtus</span>/&gt;
-            </button>
+            </a>
 
             {/* Desktop Navigation */}
             <div className='hidden lg:flex space-x-6 xl:space-x-8'>
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <button
+                  <a
                     key={item.id}
-                    onClick={() => scrollToSection(item.id)}
+                    href={`#${item.id}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(item.id);
+                    }}
                     className={`transition-colors duration-200 relative group text-sm xl:text-base cursor-pointer font-medium ${
                       isActive ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
                     }`}
@@ -103,18 +112,22 @@ const Navbar = () => {
                     <span className={`absolute -bottom-1 left-0 h-0.5 bg-indigo-500 transition-all duration-300 ${
                       isActive ? 'w-full shadow-[0_0_8px_rgba(99,102,241,0.8)]' : 'w-0 group-hover:w-full'
                     }`}></span>
-                  </button>
+                  </a>
                 );
               })}
             </div>
 
             {/* CTA Button */}
-            <button 
-              onClick={() => scrollToSection('contact')}
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('contact');
+              }}
               className='hidden lg:block bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-2 xl:px-5 xl:py-2 rounded-xl transition-all duration-200 cursor-pointer text-sm shadow-[0_0_15px_rgba(99,102,241,0.3)] hover:shadow-[0_0_20px_rgba(99,102,241,0.5)] active:scale-95'
             >
               Let's Talk
-            </button>
+            </a>
           </div>
         </div>
 
@@ -165,27 +178,36 @@ const Navbar = () => {
               const isActive = activeSection === item.id;
               return (
                 <div key={item.id}>
-                  <button
-                    onClick={() => scrollToSection(item.id)}
-                    className={`w-full transition-all duration-200 py-3 px-6 text-base font-medium rounded-xl border ${
+                  <a
+                    href={`#${item.id}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(item.id);
+                    }}
+                    className={`block w-full transition-all duration-200 py-3 px-6 text-base font-medium rounded-xl border ${
                       isActive
                         ? 'bg-indigo-600/20 text-indigo-300 border-indigo-500/40 shadow-[0_0_12px_rgba(99,102,241,0.3)]'
                         : 'text-zinc-300 hover:text-white hover:bg-zinc-900/60 border-transparent'
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </div>
               );
             })}
             
             <div className='pt-4'>
-              <button 
-                onClick={() => scrollToSection('contact')}
-                className='w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-200 text-base shadow-[0_0_15px_rgba(99,102,241,0.3)] active:scale-95'
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection('contact');
+                }}
+                className='block w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-3 px-6 rounded-xl transition-all duration-200 text-base shadow-[0_0_15px_rgba(99,102,241,0.3)] active:scale-95'
               >
                 Let's Connect
-              </button>
+              </a>
             </div>
           </div>
         </div>

@@ -36,6 +36,13 @@ export default defineType({
             of: [{ type: 'string' }],
         }),
         defineField({
+            name: 'highlights',
+            title: 'Engineering Highlights / Deliverables',
+            type: 'array',
+            of: [{ type: 'string' }],
+            description: 'Key bullet points shown inside the capability card',
+        }),
+        defineField({
             name: 'gradientColor',
             title: 'Gradient Color',
             type: 'string',

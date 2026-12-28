@@ -1,12 +1,20 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { FaEnvelope, FaWhatsapp, FaLinkedin, FaGithub, FaMapMarkerAlt, FaCopy, FaCheck, FaPaperPlane } from 'react-icons/fa';
 import ScrollAnimation from './ScrollAnimation';
+import { usePortfolioData, DEFAULT_CONTACT } from '../hooks/usePortfolioData';
 
 const Contact = () => {
     const [copied, setCopied] = useState(false);
     const copyTimerRef = useRef(null);
-    const emailAddress = 'dakuravirtus@gmail.com';
-    const phoneNumber = '233596621148';
+    const { data: portfolio } = usePortfolioData();
+    const heroData = portfolio?.hero;
+
+    const name = heroData?.name || DEFAULT_CONTACT.name;
+    const emailAddress = heroData?.socialLinks?.email || DEFAULT_CONTACT.email;
+    const phoneNumber = heroData?.socialLinks?.whatsapp || DEFAULT_CONTACT.whatsapp;
+    const location = heroData?.location || DEFAULT_CONTACT.location;
+    const linkedinUrl = heroData?.socialLinks?.linkedin || DEFAULT_CONTACT.linkedin;
+    const githubUrl = heroData?.socialLinks?.github || DEFAULT_CONTACT.github;
     const whatsappMessage = encodeURIComponent("Hello Virtus! I'm interested in collaborating or discussing a project.");
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
 
@@ -142,7 +150,7 @@ const Contact = () => {
 
                             <div className='space-y-2.5 pt-4 border-t border-zinc-800/60 mt-auto'>
                                 <a
-                                    href='https://linkedin.com/in/virtus-dakura'
+                                    href={linkedinUrl}
                                     target='_blank'
                                     rel='noopener noreferrer'
                                     className='w-full flex items-center justify-center gap-2 bg-zinc-950/80 border border-zinc-800 hover:border-sky-500/50 text-zinc-200 hover:text-white text-xs font-medium py-2.5 rounded-xl transition-all duration-200 active:scale-95'
@@ -151,7 +159,7 @@ const Contact = () => {
                                     <span>LinkedIn Profile</span>
                                 </a>
                                 <a
-                                    href='https://github.com/VirtusDakura'
+                                    href={githubUrl}
                                     target='_blank'
                                     rel='noopener noreferrer'
                                     className='w-full flex items-center justify-center gap-2 bg-zinc-950/80 border border-zinc-800 hover:border-zinc-700 text-zinc-200 hover:text-white text-xs font-medium py-2.5 rounded-xl transition-all duration-200 active:scale-95'
@@ -168,9 +176,9 @@ const Contact = () => {
                 <footer className='border-t border-zinc-800/60 pt-8 text-center text-xs text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-3'>
                     <div className='flex items-center gap-2 text-zinc-400'>
                         <FaMapMarkerAlt className='text-indigo-400 text-xs' aria-hidden="true" />
-                        <span>Accra, Ghana • Open to Remote Worldwide</span>
+                        <span>{location} • Open to Remote Worldwide</span>
                     </div>
-                    <span>&copy; {new Date().getFullYear()} Virtus Dakura. All rights reserved.</span>
+                    <span>&copy; {new Date().getFullYear()} {name}. All rights reserved.</span>
                 </footer>
             </div>
         </section>

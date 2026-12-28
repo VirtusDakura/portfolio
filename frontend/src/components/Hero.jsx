@@ -1,17 +1,28 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { FaGithub, FaLinkedin, FaDownload, FaArrowDown, FaTwitter, FaEnvelope, FaMapMarkerAlt, FaCode } from 'react-icons/fa';
-import { getHero, urlFor } from '../utils/sanity';
+import { urlFor } from '../utils/sanity';
+import { usePortfolioData, DEFAULT_CONTACT } from '../hooks/usePortfolioData';
 
 const Hero = () => {
-    const { data: heroData, isLoading: loading } = useQuery({
-        queryKey: ['hero'],
-        queryFn: getHero
-    });
+    const { data: portfolio, isLoading: loading } = usePortfolioData();
+    const heroData = portfolio?.hero;
 
     const roles = useMemo(() => {
         return heroData?.roles?.length > 0 ? heroData.roles : ['Full-Stack Software Engineer'];
     }, [heroData]);
+
+    const [reducedMotion, setReducedMotion] = useState(() =>
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    );
+
+    useEffect(() => {
+        if (typeof window === 'undefined' || !window.matchMedia) return;
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const onChange = (e) => setReducedMotion(e.matches);
+        mq.addEventListener('change', onChange);
+        return () => mq.removeEventListener('change', onChange);
+    }, []);
 
     // Typewriter effect
     const [displayText, setDisplayText] = useState('');
@@ -23,9 +34,9 @@ const Hero = () => {
     const pauseTime = 2000;
 
     useEffect(() => {
-        if (roles.length === 0) return;
+        if (roles.length === 0 || reducedMotion) return;
 
-        const currentRole = roles[roleIndex];
+        const currentRole = roles[roleIndex % roles.length];
         let timeout;
 
         if (!isDeleting && displayText === currentRole) {
@@ -48,7 +59,7 @@ const Hero = () => {
         }
 
         return () => clearTimeout(timeout);
-    }, [displayText, roleIndex, isDeleting, roles]);
+    }, [displayText, roleIndex, isDeleting, roles, reducedMotion]);
 
     const scrollToSection = (sectionId) => {
         const element = document.getElementById(sectionId);
@@ -57,9 +68,16 @@ const Hero = () => {
         }
     };
 
-    const name = heroData?.name || 'Virtus Dakura';
+    const name = heroData?.name || DEFAULT_CONTACT.name;
+    const greeting = heroData?.greeting || '';
+    const location = heroData?.location || DEFAULT_CONTACT.location;
     const bio = heroData?.bio || 'Passionate software engineer building high-performance web applications, scalable backend APIs, and modern user interfaces.';
-    const socialLinks = heroData?.socialLinks || {};
+    const socialLinks = {
+        github: heroData?.socialLinks?.github || DEFAULT_CONTACT.github,
+        linkedin: heroData?.socialLinks?.linkedin || DEFAULT_CONTACT.linkedin,
+        twitter: heroData?.socialLinks?.twitter || '',
+        email: heroData?.socialLinks?.email || DEFAULT_CONTACT.email,
+    };
     const rawResumeUrl = heroData?.resumeFile?.asset?.url || null;
     const resumeDownloadUrl = rawResumeUrl
         ? `${rawResumeUrl}${rawResumeUrl.includes('?') ? '&' : '?'}dl=Virtus_Dakura_Resume.pdf`
@@ -67,7 +85,7 @@ const Hero = () => {
 
     const profileImageUrl = heroData?.profileImage
         ? urlFor(heroData.profileImage).width(600).auto('format').quality(80).url()
-        : '/Profile.png';
+        : '/Profile.webp';
 
     if (loading) {
         return (
@@ -99,12 +117,25 @@ const Hero = () => {
 
                         {/* Title & Headline */}
                         <div className='mb-4 sm:mb-6'>
+                            {greeting && (
+                                <p className='text-xs sm:text-sm font-mono uppercase tracking-widest text-indigo-400/90 mb-1.5'>
+                                    {greeting}
+                                </p>
+                            )}
                             <h1 className='text-3xl sm:text-5xl lg:text-6xl font-extrabold mb-2 leading-tight text-white tracking-tight'>
                                 {name}
                             </h1>
                             <p className='text-base sm:text-xl font-medium text-indigo-400 tracking-tight h-7 sm:h-8'>
-                                <span>{displayText}</span>
-                                <span className='inline-block w-[2px] h-[1em] bg-indigo-400 ml-0.5 align-middle animate-pulse'></span>
+                                <span className='sr-only'>{roles.join(', ')}</span>
+                                <span aria-hidden="true">
+                                    {reducedMotion ? roles[0] : displayText}
+                                </span>
+                                {!reducedMotion && (
+                                    <span
+                                        aria-hidden="true"
+                                        className='inline-block w-[2px] h-[1em] bg-indigo-400 ml-0.5 align-middle animate-pulse'
+                                    ></span>
+                                )}
                             </p>
                         </div>
 
@@ -138,7 +169,7 @@ const Hero = () => {
 
                         {/* Social Links */}
                         <div className='flex items-center space-x-5 text-zinc-400 pt-2 border-t border-zinc-800/60 w-fit'>
-                            <span className='text-xs uppercase tracking-wider text-zinc-500 font-semibold mr-2'>Connect</span>
+                            <span className='text-xs uppercase tracking-wider text-zinc-400 font-semibold mr-2'>Connect</span>
                             {socialLinks?.github && (
                                 <a href={socialLinks.github} target='_blank' rel='noopener noreferrer'
                                     className='hover:text-indigo-400 text-lg transition-colors duration-200'
@@ -185,7 +216,7 @@ const Hero = () => {
                                     decoding="async"
                                     onError={(e) => {
                                         e.currentTarget.onerror = null;
-                                        e.currentTarget.src = '/Profile.png';
+                                        e.currentTarget.src = '/Profile.webp';
                                     }}
                                     className='relative w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]'
                                     style={{
@@ -200,7 +231,7 @@ const Hero = () => {
                             {/* Floating Location Pill */}
                             <div className='absolute bottom-6 sm:bottom-8 z-20'>
                                 <span className='inline-flex items-center gap-1.5 px-3.5 py-2 bg-zinc-900/95 border border-zinc-700/80 rounded-full shadow-xl backdrop-blur-md text-xs font-medium text-zinc-300'>
-                                    <FaMapMarkerAlt className='text-indigo-400' /> Accra, Ghana
+                                    <FaMapMarkerAlt className='text-indigo-400' aria-hidden="true" /> {location}
                                 </span>
                             </div>
                         </div>

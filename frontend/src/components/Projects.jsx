@@ -1,21 +1,16 @@
 import React, { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { FaGithub } from 'react-icons/fa';
 import ScrollAnimation from './ScrollAnimation';
-import { getProjects } from '../utils/sanity';
 import ProjectCard from './ProjectCard';
+import { usePortfolioData, DEFAULT_CONTACT } from '../hooks/usePortfolioData';
 
 const Projects = () => {
     const [filter, setFilter] = useState('All');
     const categories = ['All', 'Full-Stack', 'Frontend', 'Backend', 'Mobile', 'Other'];
 
-    const { data: fetchedProjects = [], isLoading: loading } = useQuery({
-        queryKey: ['projects'],
-        queryFn: async () => {
-            const data = await getProjects();
-            return data || [];
-        }
-    });
+    const { data: portfolio, isLoading: loading, isError, refetch } = usePortfolioData();
+    const fetchedProjects = portfolio?.projects || [];
+    const githubProfileUrl = portfolio?.hero?.socialLinks?.github || DEFAULT_CONTACT.github;
 
     // Default structured Engineering Projects fallback if Sanity data is empty
     const defaultProjects = [
@@ -120,11 +115,10 @@ const Projects = () => {
                                     <button
                                         key={category}
                                         onClick={() => setFilter(category)}
-                                        className={`text-xs font-medium px-3 py-1 h-7 rounded-md transition-all duration-200 cursor-pointer select-none active:scale-95 touch-manipulation flex items-center justify-center leading-none ${
-                                            isActive
+                                        className={`text-xs font-medium px-3 py-1 h-7 rounded-md transition-all duration-200 cursor-pointer select-none active:scale-95 touch-manipulation flex items-center justify-center leading-none ${isActive
                                                 ? 'bg-indigo-600 text-white shadow-[0_0_12px_rgba(99,102,241,0.4)]'
                                                 : 'text-zinc-400 hover:text-white hover:bg-zinc-800/60'
-                                        }`}
+                                            }`}
                                     >
                                         {category}
                                     </button>
@@ -136,23 +130,42 @@ const Projects = () => {
 
                 {/* Projects Grid / Horizontal Carousel on Mobile */}
                 <ScrollAnimation direction="up" delay={200}>
-                    <div className='flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 md:pb-0'>
-                        {filteredProjects.map((project) => (
-                            <div 
-                                key={project._id}
-                                className='w-[86vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink-1'
+                    {isError && fetchedProjects.length === 0 ? (
+                        <div className='bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-8 text-center max-w-lg mx-auto'>
+                            <p className='text-sm text-zinc-300 mb-4'>
+                                Unable to load live projects from the CMS right now.
+                            </p>
+                            <button
+                                type="button"
+                                onClick={() => refetch()}
+                                className='bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium px-5 py-2.5 rounded-xl transition-colors cursor-pointer'
                             >
-                                <ProjectCard 
-                                    project={project}
-                                />
+                                Try Again
+                            </button>
+                        </div>
+                    ) : (
+                        <>
+                            <div className='flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 md:pb-0'>
+                                {filteredProjects.map((project) => (
+                                    <div
+                                        key={project._id}
+                                        className='w-[86vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink-1'
+                                    >
+                                        <ProjectCard
+                                            project={project}
+                                        />
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
 
-                    {/* Mobile Horizontal Swipe Arrow Hint */}
-                    <div className='flex md:hidden items-center justify-end mt-1.5 text-indigo-400 text-sm font-bold'>
-                        <span className='animate-pulse'>→</span>
-                    </div>
+                            {/* Mobile Horizontal Swipe Arrow Hint */}
+                            {filteredProjects.length > 1 && (
+                                <div className='flex md:hidden items-center justify-end mt-1.5 text-indigo-400 text-sm font-bold' aria-hidden="true">
+                                    <span className='animate-pulse'>→</span>
+                                </div>
+                            )}
+                        </>
+                    )}
                 </ScrollAnimation>
 
                 {/* GitHub CTA Banner */}
@@ -162,7 +175,7 @@ const Projects = () => {
                             Want to explore more of my code repositories, backend APIs, and engineering experiments?
                         </p>
                         <a
-                            href='https://github.com/VirtusDakura'
+                            href={githubProfileUrl}
                             target='_blank'
                             rel='noopener noreferrer'
                             className='inline-flex items-center gap-2.5 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800/80 hover:border-zinc-700 text-white px-6 py-3 rounded-xl transition-all duration-200 cursor-pointer text-xs sm:text-sm font-medium shadow-md hover:shadow-[0_0_20px_rgba(99,102,241,0.2)] active:scale-95'
@@ -177,4 +190,4 @@ const Projects = () => {
     );
 };
 
-export default Projects;
+export default Projects;

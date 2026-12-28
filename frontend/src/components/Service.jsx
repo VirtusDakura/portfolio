@@ -1,21 +1,15 @@
 import React from 'react';
-import { useQuery } from '@tanstack/react-query';
 import ScrollAnimation from './ScrollAnimation';
-import { getSkills } from '../utils/sanity';
 import ServiceCard from './ServiceCard';
+import { usePortfolioData } from '../hooks/usePortfolioData';
 
 const scrollToContact = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
 };
 
 const Service = () => {
-    const { data: services = [], isLoading: loading } = useQuery({
-        queryKey: ['skills'],
-        queryFn: async () => {
-            const data = await getSkills();
-            return data || [];
-        }
-    });
+    const { data: portfolio, isLoading: loading } = usePortfolioData();
+    const services = portfolio?.skills || [];
 
     // Default structured Technical Expertise domains if Sanity data is limited
     const defaultDomains = [
@@ -87,7 +81,7 @@ const Service = () => {
         }
     ];
 
-    const displaySkills = services.length >= 4 ? services : defaultDomains;
+    const displaySkills = services.length > 0 ? services : defaultDomains;
 
     if (loading) {
         return (
@@ -121,11 +115,11 @@ const Service = () => {
                 <ScrollAnimation direction="up" delay={200}>
                     <div className='flex md:grid md:grid-cols-2 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 md:pb-0'>
                         {displaySkills.map((service, index) => (
-                            <div 
+                            <div
                                 key={service._id || index}
                                 className='w-[86vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink-1'
                             >
-                                <ServiceCard 
+                                <ServiceCard
                                     service={service}
                                     index={index}
                                 />
@@ -134,9 +128,11 @@ const Service = () => {
                     </div>
 
                     {/* Mobile Horizontal Swipe Arrow Hint */}
-                    <div className='flex md:hidden items-center justify-end mt-1.5 text-indigo-400 text-sm font-bold'>
-                        <span className='animate-pulse'>→</span>
-                    </div>
+                    {displaySkills.length > 1 && (
+                        <div className='flex md:hidden items-center justify-end mt-1.5 text-indigo-400 text-sm font-bold' aria-hidden="true">
+                            <span className='animate-pulse'>→</span>
+                        </div>
+                    )}
                 </ScrollAnimation>
 
                 {/* Direct CTA Banner */}
@@ -166,4 +162,4 @@ const Service = () => {
     );
 };
 
-export default Service;
+export default Service;

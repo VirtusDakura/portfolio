@@ -14,20 +14,24 @@ import React, { useState, useEffect, useRef } from 'react';
  *   </ScrollAnimation>
  * )
  */
+const prefersReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 const ScrollAnimation = ({ 
     children, 
-    direction = 'left', // Animation direction: 'left', 'right', 'up', 'down', 'fade'
+    direction = 'up', // Animation direction: 'left', 'right', 'up', 'down', 'fade'
     delay = 0, // Delay in milliseconds before animation starts
-    duration = 0.8, // Animation duration in seconds
+    duration = 0.6, // Animation duration in seconds
     threshold = 0.1, // Intersection threshold (0-1)
     className = '' // Additional CSS classes
 }) => {
-    // State to track if element is visible and should animate
-    const [isVisible, setIsVisible] = useState(false);
-    // Ref to the DOM element being observed
+    const [isVisible, setIsVisible] = useState(() => prefersReducedMotion());
     const elementRef = useRef(null);
 
     useEffect(() => {
+        if (isVisible) return;
+
         let timerId;
         const currentElement = elementRef.current;
 
@@ -57,23 +61,23 @@ const ScrollAnimation = ({
             }
             observer.disconnect();
         };
-    }, [delay, threshold]);
+    }, [delay, threshold, isVisible]);
 
     // Define initial transform states for each direction
     const getInitialTransform = () => {
         switch (direction) {
             case 'left':
-                return 'translate-x-[-100px]';
+                return '-translate-x-8';
             case 'right':
-                return 'translate-x-[100px]';
+                return 'translate-x-8';
             case 'up':
-                return 'translate-y-[-50px]';
+                return 'translate-y-8';
             case 'down':
-                return 'translate-y-[50px]';
+                return '-translate-y-8';
             case 'fade':
                 return '';
             default:
-                return 'translate-x-[-100px]';
+                return 'translate-y-8';
         }
     };
 
